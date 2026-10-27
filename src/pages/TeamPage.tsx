@@ -20,11 +20,11 @@ export default function TeamPage() {
 
   const renderMemberCard = (person: TeamMember, colorTheme: string, index: number) => (
     <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-      <div className="h-48 relative">
+      <div className="h-72 relative bg-gray-100">
         <img 
           src={person.imageUrl || piImageUrl}
           alt={person.name}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
         <div className="absolute bottom-4 left-4">
@@ -254,13 +254,13 @@ export default function TeamPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                       {teamData.alumni.undergraduateStudents.map((alumnus, index) => (
                         <div key={index} className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-                          <div className="h-48 relative">
+                          <div className="h-72 relative bg-gray-100">
                             <div className="w-full h-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
                               {alumnus.imageUrl ? (
                                 <img 
                                   src={alumnus.imageUrl} 
                                   alt={alumnus.name}
-                                  className="w-full h-full object-cover"
+                                  className="w-full h-full object-contain object-center"
                                 />
                               ) : (
                                 <div className="text-blue-600 text-4xl font-bold">
@@ -299,7 +299,7 @@ export default function TeamPage() {
                                 <img 
                                   src={alumnus.imageUrl} 
                                   alt={alumnus.name}
-                                  className="w-full h-full object-cover"
+                                  className="w-full h-full object-contain object-center"
                                 />
                               ) : (
                                 <div className="text-green-600 text-4xl font-bold">

@@ -2,6 +2,7 @@ import { HashRouter, Route, Routes } from 'react-router'
 import HomePage from './pages/Home'
 import NewsPage from './pages/News'
 import ResearchPage from './pages/ResearchPage'
+import NewMemberFormPage from "./pages/NewMemberFormPage"
 import TeamPage from './pages/TeamPage'
 import PubsPage from './pages/PubsPage'
 import OpenPositionsPage from './pages/OpenPositionsPage'
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="/team" element={<TeamPage />} />
         <Route path="/pubs" element={<PubsPage />} />
         <Route path="/positions" element={<OpenPositionsPage />} />
+        <Route path="/new-member" element={<NewMemberFormPage />} />
       </Routes>
     </HashRouter>
   )

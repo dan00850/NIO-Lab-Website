@@ -28,11 +28,19 @@ export default function TeamSection({ id = "team" }: TeamSectionProps) {
 
   const renderMemberCard = (person: TeamMember, colorTheme: string, index: number) => (
     <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-      <div className="h-48 relative">
-        <img 
-          src={person.imageUrl || (person.name === "Dr. Nguyen Hung Son" || person.name === "Nguyen Viet Anh" ? undefined : (index % 2 === 0 ? teamMember1ImageUrl : teamMember2ImageUrl))}
+      <div className="h-72 relative bg-gray-100 flex items-center justify-center">
+        <img
+          src={
+            person.imageUrl ||
+            (person.name === "Dr. Nguyen Hung Son" ||
+            person.name === "Nguyen Viet Anh"
+              ? undefined
+              : index % 2 === 0
+                ? teamMember1ImageUrl
+                : teamMember2ImageUrl)
+          }
           alt={person.name}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
         <div className="absolute bottom-4 left-4">
@@ -257,7 +265,7 @@ export default function TeamSection({ id = "team" }: TeamSectionProps) {
                               <img 
                                 src={alumnus.imageUrl} 
                                 alt={alumnus.name}
-                                className="w-full h-full object-cover"
+                                className="w-full h-full object-contain object-center"
                               />
                             ) : (
                               <div className="text-blue-600 text-4xl font-bold">
@@ -296,7 +304,7 @@ export default function TeamSection({ id = "team" }: TeamSectionProps) {
                               <img 
                                 src={alumnus.imageUrl} 
                                 alt={alumnus.name}
-                                className="w-full h-full object-cover"
+                                className="w-full h-full object-contain object-center"
                               />
                             ) : (
                               <div className="text-green-600 text-4xl font-bold">
