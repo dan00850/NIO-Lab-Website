@@ -7,15 +7,9 @@
 
 import { useState } from 'react';
 import { Mail } from 'lucide-react';
-import { teamData, TeamMember, Alumnus, Collaborator } from '../data/teamData';
+import { teamData, TeamMember } from '../data/teamData';
 // Using online image URLs instead of local files
 const piImageUrl = 'https://pub-cdn.sider.ai/u/U0R7HR73Z88/web-coder/68c0cee370ddcc6cca3ab017/resource/2a21d6f9-9061-407c-89b3-d755f26c76a2.jpg'
-const teamMember1ImageUrl = 'https://pub-cdn.sider.ai/u/U0R7HR73Z88/web-coder/68c0cee370ddcc6cca3ab017/resource/1ed6976b-2ce7-42d4-8a21-357ddbd2bf2c.jpg'
-const teamMember2ImageUrl = 'https://pub-cdn.sider.ai/u/U0R7HR73Z88/web-coder/68c0cee370ddcc6cca3ab017/resource/f725eb7d-5160-4e17-9ed2-751f12e38d65.jpg'
-const teamMember3ImageUrl = 'https://pub-cdn.sider.ai/u/U0R7HR73Z88/web-coder/68c0cee370ddcc6cca3ab017/resource/ca61c0fa-20df-45d9-891f-70e1d9d1fa3a.jpg'
-const teamMember4ImageUrl = 'https://pub-cdn.sider.ai/u/U0R7HR73Z88/web-coder/68c0cee370ddcc6cca3ab017/resource/5b243191-acd2-4f25-8752-53a0db09bb88.jpg'
-const teamMember5ImageUrl = 'https://pub-cdn.sider.ai/u/U0R7HR73Z88/web-coder/68c0cee370ddcc6cca3ab017/resource/784247ed-636f-465c-9b70-835e5d26687f.jpg'
-const teamMember6ImageUrl = 'https://pub-cdn.sider.ai/u/U0R7HR73Z88/web-coder/68c0cee370ddcc6cca3ab017/resource/6eeaef52-723c-4b18-afa9-cccec293ba33.jpg'
 
 interface TeamSectionProps {
   id?: string;
@@ -26,22 +20,30 @@ export default function TeamSection({ id = "team" }: TeamSectionProps) {
   const [activeSubTab, setActiveSubTab] = useState('fullTimeResearchers');
   const [activeAlumniSubTab, setActiveAlumniSubTab] = useState('undergraduateStudents');
 
-  const renderMemberCard = (person: TeamMember, colorTheme: string, index: number) => (
+  const getInitials = (name: string) =>
+    name
+      .split(' ')
+      .filter(Boolean)
+      .map((part) => part[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase();
+
+  const renderMemberCard = (person: TeamMember, colorTheme: string) => (
     <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
       <div className="h-72 relative bg-gray-100 flex items-center justify-center">
-        <img
-          src={
-            person.imageUrl ||
-            (person.name === "Dr. Nguyen Hung Son" ||
-            person.name === "Nguyen Viet Anh"
-              ? undefined
-              : index % 2 === 0
-                ? teamMember1ImageUrl
-                : teamMember2ImageUrl)
-          }
-          alt={person.name}
-          className="w-full h-full object-contain object-center"
-        />
+        {person.imageUrl ? (
+          <img
+            src={person.imageUrl}
+            alt={person.name}
+            className="w-full h-full object-contain object-center"
+            loading="lazy"
+          />
+        ) : (
+          <div className={`text-5xl font-bold ${colorTheme}`}>
+            {getInitials(person.name)}
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
         <div className="absolute bottom-4 left-4">
           <div className={`w-12 h-12 bg-white rounded-full flex items-center justify-center text-xl ${person.name === "Dr. Nguyen Hung Son" || person.name === "Nguyen Viet Anh" ? "text-cyan-600" : colorTheme} shadow-lg`}>
@@ -52,7 +54,9 @@ export default function TeamSection({ id = "team" }: TeamSectionProps) {
       <div className="p-6">
         <h3 className="text-xl font-bold text-gray-900 mb-1">{person.name}</h3>
         <p className={`${colorTheme} font-medium mb-2`}>{person.role}</p>
-        <p className="text-gray-600 text-sm mb-3">{person.research}</p>
+        {person.research && (
+          <p className="text-gray-600 text-sm mb-3">{person.research}</p>
+        )}
         
         {/* Bio for PI and Full-time Researchers */}
         {person.bio && (
@@ -60,7 +64,7 @@ export default function TeamSection({ id = "team" }: TeamSectionProps) {
         )}
         
         {/* Education for all members */}
-        {person.education && (
+        {person.education && Object.values(person.education).some(Boolean) && (
           <div className="mb-3">
             <h4 className="font-semibold text-gray-900 text-sm mb-2">Education</h4>
             <div className="space-y-1">
@@ -91,9 +95,14 @@ export default function TeamSection({ id = "team" }: TeamSectionProps) {
         {person.joinDate && (
           <p className="text-gray-500 text-xs mb-3">Joined: {person.joinDate}</p>
         )}
-        <a href={`mailto:${person.email}`} className={`${colorTheme} hover:${colorTheme.replace('text', 'text')} text-sm flex items-center`}>
-          <Mail className="w-4 h-4 mr-1" /> Email
-        </a>
+        {person.email && (
+          <a
+            href={`mailto:${person.email}`}
+            className={`${colorTheme} hover:opacity-80 text-sm flex items-center`}
+          >
+            <Mail className="w-4 h-4 mr-1" /> Email
+          </a>
+        )}
       </div>
     </div>
   );
@@ -136,9 +145,9 @@ export default function TeamSection({ id = "team" }: TeamSectionProps) {
                 <div className="md:flex">
                   <div className="md:w-1/3 flex items-center justify-center p-6">
                     <img 
-                      src={piImageUrl} 
+                      src={teamData.pi[0].imageUrl || piImageUrl}
                       alt="Dr. Quynh V. Le" 
-                      className="w-full h-full rounded-2xl object-cover shadow-2xl border-4 border-white"
+                      className="w-full max-h-[500px] rounded-2xl object-contain object-center bg-gray-100 shadow-2xl border-4 border-white"
                     />
                   </div>
                   <div className="md:w-2/3 p-6">
@@ -198,7 +207,7 @@ export default function TeamSection({ id = "team" }: TeamSectionProps) {
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {teamData.fullTimeResearchers.map((person, index) => (
                       <div key={index}>
-                        {renderMemberCard(person, 'text-purple-600', index)}
+                        {renderMemberCard(person, 'text-purple-600')}
                       </div>
                     ))}
                   </div>
@@ -209,7 +218,7 @@ export default function TeamSection({ id = "team" }: TeamSectionProps) {
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {teamData.researchAssistants.map((person, index) => (
                       <div key={index}>
-                        {renderMemberCard(person, 'text-green-600', index)}
+                        {renderMemberCard(person, 'text-green-600')}
                       </div>
                     ))}
                   </div>
@@ -220,7 +229,7 @@ export default function TeamSection({ id = "team" }: TeamSectionProps) {
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {teamData.undergraduateStudents.map((person, index) => (
                       <div key={index}>
-                        {renderMemberCard(person, 'text-orange-600', index)}
+                        {renderMemberCard(person, 'text-orange-600')}
                       </div>
                     ))}
                   </div>
@@ -259,7 +268,7 @@ export default function TeamSection({ id = "team" }: TeamSectionProps) {
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {teamData.alumni.undergraduateStudents.map((alumnus, index) => (
                       <div key={index} className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-                        <div className="h-48 relative">
+                        <div className="h-72 relative">
                           <div className="w-full h-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
                             {alumnus.imageUrl ? (
                               <img 
@@ -284,9 +293,13 @@ export default function TeamSection({ id = "team" }: TeamSectionProps) {
                           <h3 className="text-xl font-bold text-gray-900 mb-1">{alumnus.name}</h3>
                           <p className="text-blue-600 font-medium mb-2">{alumnus.role}</p>
                           <p className="text-gray-600 text-sm mb-3">{alumnus.research || "Undergraduate Research"}</p>
-                          <div className="flex flex-wrap gap-2 text-sm text-gray-500">
-                            <span className="bg-gray-100 px-2 py-1 rounded">Current: {alumnus.currentPosition}</span>
-                          </div>
+                          {alumnus.currentPosition && (
+                            <div className="flex flex-wrap gap-2 text-sm text-gray-500">
+                              <span className="bg-gray-100 px-2 py-1 rounded">
+                                Current: {alumnus.currentPosition}
+                              </span>
+                            </div>
+                          )}
                         </div>
                       </div>
                     ))}
@@ -298,7 +311,7 @@ export default function TeamSection({ id = "team" }: TeamSectionProps) {
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {teamData.alumni.researchAssistants.map((alumnus, index) => (
                       <div key={index} className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-                        <div className="h-48 relative">
+                        <div className="h-72 relative">
                           <div className="w-full h-full bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center">
                             {alumnus.imageUrl ? (
                               <img 
@@ -323,10 +336,20 @@ export default function TeamSection({ id = "team" }: TeamSectionProps) {
                           <h3 className="text-xl font-bold text-gray-900 mb-1">{alumnus.name}</h3>
                           <p className="text-green-600 font-medium mb-2">{alumnus.role}</p>
                           <p className="text-gray-600 text-sm mb-3">{alumnus.research || "Research Assistant"}</p>
-                          <div className="space-y-2 text-sm text-gray-500">
-                            <div className="bg-gray-100 px-2 py-1 rounded inline-block">Duration: {alumnus.duration}</div>
-                            <div className="bg-gray-100 px-2 py-1 rounded inline-block ml-2">Current: {alumnus.currentPosition}</div>
-                          </div>
+                          {(alumnus.duration || alumnus.currentPosition) && (
+                            <div className="flex flex-wrap gap-2 text-sm text-gray-500">
+                              {alumnus.duration && (
+                                <span className="bg-gray-100 px-2 py-1 rounded">
+                                  Duration: {alumnus.duration}
+                                </span>
+                              )}
+                              {alumnus.currentPosition && (
+                                <span className="bg-gray-100 px-2 py-1 rounded">
+                                  Current: {alumnus.currentPosition}
+                                </span>
+                              )}
+                            </div>
+                          )}
                         </div>
                       </div>
                     ))}

@@ -8,7 +8,7 @@ export interface TeamMember {
   role: string;
   research?: string;
   expertise?: string;
-  email: string;
+  email?: string;
   joinDate?: string;
   education?: {
     phd?: string;
@@ -18,16 +18,20 @@ export interface TeamMember {
   };
   bio?: string;
   office?: string;
+  imageUrl?: string;
 }
 
 export interface Alumnus {
   name: string;
   role: string;
-  currentPosition: string;
+  currentPosition?: string;
   duration?: string;
   research?: string;
   graduationYear?: string;
   email?: string;
+  joinDate?: string;
+  education?: TeamMember["education"];
+  imageUrl?: string;
 }
 
 export interface Collaborator {
@@ -36,6 +40,7 @@ export interface Collaborator {
   research: string;
   institution: string;
   email?: string;
+  imageUrl?: string;
 }
 
 export interface TeamData {
@@ -118,17 +123,7 @@ export const teamData: TeamData = {
     }
   ],
   researchAssistants: [
-    {
-      name: "Nguyen Viet Anh",
-      role: "Research Assistant",
-      research: "Theory of nanophotonics",
-      education: {
-        bsc: "BSc: Physics, HUS-VNU Hanoi (2023)"
-      },
-      email: "anh.nv3@vinuni.edu.vn",
-      joinDate: "August 2023",
-      imageUrl: "https://i.postimg.cc/FRht7V8Z/plaincolor-JPG.jpg"
-    },
+    
     {
   name: "Tong Ba Tuan",
   role: "PhD Student",
@@ -149,7 +144,7 @@ export const teamData: TeamData = {
   },
   email: "",
   joinDate: "",
-  imageUrl: "PASTE_DIRECT_IMAGE_LINK_HERE"
+  imageUrl: "https://i.postimg.cc/W3J5LMZM/images-(1).png",
 },
 {
   name: "Nguyen Ha Phuong",
@@ -158,17 +153,54 @@ export const teamData: TeamData = {
   education: {},
   email: "",
   joinDate: "",
-  imageUrl: "PASTE_DIRECT_IMAGE_LINK_HERE"
+  imageUrl: "https://i.postimg.cc/W3J5LMZM/images-(1).png",
 },
 {
   name: "Le Huu Phuoc",
   role: "Research Assistant",
   research: "Photonic simulation",
-  education: {},
-  email: "",
-  joinDate: "",
-  imageUrl: "PASTE_DIRECT_IMAGE_LINK_HERE"
+  education: {
+    bsc: "BSc: Physics, Tohoku University (2017)"
+  },
+  email: "phuoclh.1991@gmail.com",
+  joinDate: "April 2026",
+  imageUrl: "https://i.postimg.cc/bYTBzvnF/chu-om-trong-yoga-Huu-Phuoc-LE.webp"
 },
+{
+  name: "Nguyen Duong Vuong",
+  role: "Research Assistant",
+  research: "Organic and Inorganic Synthesis",
+  education: {
+    bsc: "BSc: Chemical Engineering, Hanoi University of Science and Technology (Class K66)"
+  },
+  email: "vuong.nd@vinuni.edu.vn",
+  joinDate: "July 2026",
+  imageUrl: "https://i.postimg.cc/J06xjG3F/Passport-Picture-vuong-nguyen.jpg"
+},
+{
+  name: "Nisha Ganesh",
+  role: "Research Assistant",
+  research: "Perovskite light-emitting diodes (PeLEDs)",
+  education: {
+    msc: "MSc: Physics, National University of Singapore (2026)"
+  },
+  email: "nisha.mg@vinuni.edu.vn",
+  joinDate: "August 2026",
+  imageUrl: "https://i.postimg.cc/25tC9wzP/1790843375965-809092395250023425-809092395250023425-8d4675bc131d07c2da12cb8cd454e4c3.jpg"
+},
+{
+  name: "Tran Huyen Tran",
+  role: "Research Assistant",
+  research: "Photonics",
+  education: {
+    bsc: "BSc: Materials Science and Engineering (2024)"
+  },
+  email: "tran.th@vinuni.edu.vn",
+  joinDate: "July 2026",
+  imageUrl: "https://i.postimg.cc/J7c9GqfR/1793974658773-263916650487256228-6697799826785538558-75d817a5e8764ede97de57544d710c96-Tran-Tran.jpg"
+},
+
+
 {
   name: "Hoang Chi Hung",
   role: "Intern",
@@ -176,7 +208,7 @@ export const teamData: TeamData = {
   education: {},
   email: "",
   joinDate: "",
-  imageUrl: "PASTE_DIRECT_IMAGE_LINK_HERE"
+  imageUrl: "https://i.postimg.cc/W3J5LMZM/images-(1).png",
 },
     {
       name: "Tran Thi Thu Uyen",
@@ -185,21 +217,22 @@ export const teamData: TeamData = {
       education: {
         bsc: "BSc: Engineering Physics, Hanoi University of Science and Technology (2024)"
       },
-      email: "uyen.ttt2@vinuni.edu.vnu",
+      email: "uyen.ttt2@vinuni.edu.vn",
       joinDate: "August 2025",
       imageUrl: "https://i.postimg.cc/zGXy43N2/uyen5jpg.jpg"
     },
-     
-  ],
-  undergraduateStudents: [
     {
-      name: "Dinh Bao Dan, EE Cohort 3",
-      role: "Undergraduate Student",
-      research: "Perovskite light-emitting diodes",
+      name: "Dinh Bao Dan",
+      role: "Research Assistant",
+      research: "Optoelectronic devices",
       email: "22dan.db@vinuni.edu.vn",
       joinDate: "September 2024",
       imageUrl: "https://i.postimg.cc/0jPXrTrP/DBD.jpg"
     },
+     
+  ],
+  undergraduateStudents: [
+    
     {
   name: "My Nhan Ngo",
   role: "Undergraduate Student",
@@ -209,15 +242,15 @@ export const teamData: TeamData = {
   },
   email: "",
   joinDate: "",
-  imageUrl: "PASTE_DIRECT_IMAGE_LINK_HERE"
+  imageUrl: "https://i.postimg.cc/W3J5LMZM/images-(1).png",
 },
     {
-      name: "Pham Trung Kien, EE Cohort 4",
+      name: "Van Dai Phan, EE Cohort 7",
       role: "Undergraduate Student",
-      research: "Inverse design for nanophotonic structures and Perovskite LEDs",
-      email: "23kien.pt@vinuni.edu.vn",
-      joinDate: "September 2024",
-      imageUrl: "https://i.postimg.cc/3rd12bpc/kien2.jpg"
+      research: "Perovskite LEDs",
+      email: "26dai.pv@vinuni.edu.vn",
+      joinDate: "June 2026",
+      imageUrl: "https://i.postimg.cc/bvpy2J6f/Phan-Van-Dai-photo-Van-Dai-Phan.jpg"
     },
     
     {
@@ -262,6 +295,11 @@ export const teamData: TeamData = {
         imageUrl: "https://i.postimg.cc/26pKNbDq/TGKhanh.jpg"
       },
       {
+      name: "Pham Trung Kien, EE Cohort 4",
+      role: "Undergraduate Student",
+      imageUrl: "https://i.postimg.cc/3rd12bpc/kien2.jpg"
+    },
+      {
         name: "Chu Ha Linh",
         role: "Undergraduate Student (EE Cohort 2)",
         currentPosition: "Master of Electrical Engineering at UPenn",
@@ -289,6 +327,12 @@ export const teamData: TeamData = {
         imageUrl: "https://i.postimg.cc/QCGprJ7R/TQT.jpg"
       },
       {
+      name: "Nguyen Viet Anh",
+      role: "Research Assistant",
+      currentPosition: "Ph.D. student at NTU Singapore",
+      imageUrl: "https://i.postimg.cc/FRht7V8Z/plaincolor-JPG.jpg"
+    },
+      {
       name: "Nguyen Nam Khanh",
       role: "Research Assistant",
       imageUrl: "https://i.postimg.cc/2jww6fyr/Nguyen-Nam-Khanh.jpg"
@@ -306,8 +350,7 @@ export const teamData: TeamData = {
   research: "LED fabrication and characterization",
   education: {},
   email: "",
-  joinDate: "",
-  imageUrl: "PASTE_DIRECT_IMAGE_LINK_HERE"
+  joinDate: ""
 },
 {
   name: "Thibaud Fage",
@@ -315,8 +358,7 @@ export const teamData: TeamData = {
   research: "Photonic simulation",
   education: {},
   email: "",
-  joinDate: "",
-  imageUrl: "PASTE_DIRECT_IMAGE_LINK_HERE"
+  joinDate: ""
 },
       {
         name: "Nguyen Dinh Hai",
