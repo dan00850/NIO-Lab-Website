@@ -12,6 +12,12 @@ export interface NewsItem {
 }
 
 export const newsData: NewsItem[] = [
+ {
+  title: "Congratulations to Dr. Vu Khac Dat on securing NAFOSTED funding",
+  date: "September 2026",
+  type: "Research Funding",
+  description: "Congratulations to Dr. Vu Khac Dat on securing research funding from the National Foundation for Science and Technology Development (NAFOSTED). We look forward to the research opportunities and contributions this support will enable at NIO-Lab."
+}, 
   {
   title: "New publication in PhotoniX",
   date: "September , 2026",

@@ -164,6 +164,14 @@ export const publicationsData: PublicationsData = {
   page: "70",
   year: "2026"
 },
+{
+  title: "Nanoscale Fluorescence Thermometry: Probes, Recent Advances, and Emerging Directions",
+  authors: "Md Shakhawath Hossain, Nhat Minh Nguyen, Thi Ngoc Anh Mai, Trung Vuong Doan, Ha Ngoc Duy Huynh, Chaohao Chen, Qian Peter Su, Jiayan Liao, Yongliang Chen, Quynh Le-Van, Vu Khac Dat, Toan Dinh, Xiaoxue Xu, Toan Trong Tran",
+  journal: "Small",
+  volume: "0",
+  page: "e76976",
+  year: "2026"
+},
   ],
   priorToVinUniversity: [
     {
